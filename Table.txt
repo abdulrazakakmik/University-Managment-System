@@ -1,0 +1,138 @@
+import axios from "axios";
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import Cookies from "js-cookie";
+import { useLanguage } from '../contexts/languageContext';
+
+export default function Table({ api, styles }) {
+    const [data, setData] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    const { language } = useLanguage();
+    const location = useLocation();
+
+    const isDoctorSubDepartment = api.includes("getDoctorSubDepartment");
+    const isCourseSubDepartment = api.includes("getCourseSubDepartment");
+    const isSubDepartment = api.includes("sub_department");
+    const isMaterials = api.includes("materials");
+    const isAllHomework = api.includes("getAllHomework");
+    const isMessages = api.includes("getMessage");
+
+    useEffect(() => {
+        async function getData() {
+            try {
+                const response = await axios.get(api);
+                if (response.status === 200 && Array.isArray(response.data)) {
+                    setData(response.data);
+                    setError(null);
+                } else {
+                    if (isMaterials) {
+                        setError("There are no materials for this sub-department.");
+                    } else {
+                        setError("Unexpected response format or no data.");
+                    }
+                }
+            } catch (err) {
+                setError(err.response?.data?.message || "Unable to fetch data.");
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        if (api) getData();
+    }, [api]);
+
+    if (loading) return <div className="dark:text-white text-black">Loading...</div>;
+    if (error) return <div className="text-red-500 dark:text-red-400">{error}</div>;
+    if (data.length === 0) return <div className="text-center text-gray-500 dark:text-gray-400">No data available.</div>;
+
+    let headers = Object.keys(data[0]);
+
+    const headersFiltered = headers.filter((h) =>
+        language === 'EN' ? !h.endsWith('_ar') : !h.endsWith('_en')
+    );
+
+    const linkMappings = {
+        doctor_name: (row) => `doctor/${row.doctor_id}`,
+        course_name_en: (row) => `course/${row.material_id}`,
+        course_name_ar: (row) => `course/${row.material_id}`,
+        name_en: (row) => `${row.sub_dep_id}`,
+        name_ar: (row) => `${row.sub_dep_id}`,
+    };
+
+    const getLink = (header, row) => {
+        const link = linkMappings[header]?.(row);
+        if (
+            location.pathname.match(/^\/materials\/\d+$/) &&
+            ["name_en", "name_ar"].includes(header) &&
+            link
+        ) {
+            return location.pathname.replace(/\/\d+$/, `/${link}`);
+        }
+        return link;
+    };
+
+    function handleClick() {
+        const check = Cookies.get('check');
+        if (check === 'false') Cookies.set('check', true);
+    }
+
+    return (
+        <div className={`max-w-screen-2xl mt-8 ${styles}`}>
+            <div className="relative overflow-x-auto shadow-md sm:rounded-lg">
+                <table className="w-full text-sm text-left rtl:text-right text-gray-700 dark:text-gray-300">
+                    <thead className="text-xs text-white uppercase bg-primary dark:bg-third dark:text-white">
+                        <tr>
+                            {headersFiltered.map((header, i) => (
+                                <th
+                                    key={i}
+                                    className={`px-6 py-3 text-center ${
+                                        (isAllHomework || isDoctorSubDepartment || isCourseSubDepartment || isSubDepartment || isMaterials) && i === 0 ? "hidden" : ""
+                                    }`}
+                                >
+                                    {header}
+                                </th>
+                            ))}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {data.map((row, rowIndex) => (
+                            <tr
+                                key={rowIndex}
+                                className={`${
+                                    rowIndex % 2 === 0
+                                        ? "bg-white dark:bg-gray-900"
+                                        : "bg-gray-50 dark:bg-gray-800"
+                                } border-b dark:border-gray-700`}
+                            >
+                                {headersFiltered.map((header, colIndex) => (
+                                    <td
+                                        key={colIndex}
+                                        className={`px-6 py-4 text-center ${
+                                            (isAllHomework || isDoctorSubDepartment || isCourseSubDepartment || isSubDepartment || isMaterials) && colIndex === 0
+                                                ? "hidden"
+                                                : ""
+                                        }`}
+                                    >
+                                        {getLink(header, row) ? (
+                                            <Link
+                                                to={getLink(header, row)}
+                                                className="text-blue-500 hover:underline"
+                                                onClick={handleClick}
+                                            >
+                                                {row[header]}
+                                            </Link>
+                                        ) : (
+                                            row[header]
+                                        )}
+                                    </td>
+                                ))}
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    );
+}

@@ -1,0 +1,51 @@
+"file_id","material_id","file_url","description_en","description_ar"
+201,31,"http://example.com/file1_1","Introduction to AI - Lecture Notes",NULL
+202,31,"http://example.com/file1_2","Introduction to AI - Homework",NULL
+203,31,"http://example.com/file1_3","Introduction to AI - Lab Work",NULL
+204,31,"http://example.com/file1_4","Introduction to AI - Exam Prep",NULL
+205,31,"http://example.com/file1_5","Introduction to AI - Further Reading",NULL
+206,32,"http://example.com/file2_1","Machine Learning Basics - Lecture Notes",NULL
+207,32,"http://example.com/file2_2","Machine Learning Basics - Homework",NULL
+208,32,"http://example.com/file2_3","Machine Learning Basics - Lab Work",NULL
+209,32,"http://example.com/file2_4","Machine Learning Basics - Exam Prep",NULL
+210,32,"http://example.com/file2_5","Machine Learning Basics - Further Reading",NULL
+211,33,"http://example.com/file3_1","Neural Networks - Lecture Notes",NULL
+212,33,"http://example.com/file3_2","Neural Networks - Homework",NULL
+213,33,"http://example.com/file3_3","Neural Networks - Lab Work",NULL
+214,33,"http://example.com/file3_4","Neural Networks - Exam Prep",NULL
+215,33,"http://example.com/file3_5","Neural Networks - Further Reading",NULL
+216,34,"http://example.com/file4_1","Deep Learning - Lecture Notes",NULL
+217,34,"http://example.com/file4_2","Deep Learning - Homework",NULL
+218,34,"http://example.com/file4_3","Deep Learning - Lab Work",NULL
+219,34,"http://example.com/file4_4","Deep Learning - Exam Prep",NULL
+220,34,"http://example.com/file4_5","Deep Learning - Further Reading",NULL
+221,35,"http://example.com/file5_1","Natural Language Processing - Lecture Notes",NULL
+222,35,"http://example.com/file5_2","Natural Language Processing - Homework",NULL
+223,35,"http://example.com/file5_3","Natural Language Processing - Lab Work",NULL
+224,35,"http://example.com/file5_4","Natural Language Processing - Exam Prep",NULL
+225,35,"http://example.com/file5_5","Natural Language Processing - Further Reading",NULL
+226,36,"http://example.com/file6_1","Computer Vision - Lecture Notes",NULL
+227,36,"http://example.com/file6_2","Computer Vision - Homework",NULL
+228,36,"http://example.com/file6_3","Computer Vision - Lab Work",NULL
+229,36,"http://example.com/file6_4","Computer Vision - Exam Prep",NULL
+230,36,"http://example.com/file6_5","Computer Vision - Further Reading",NULL
+231,37,"http://example.com/file7_1","Robotics and AI - Lecture Notes",NULL
+232,37,"http://example.com/file7_2","Robotics and AI - Homework",NULL
+233,37,"http://example.com/file7_3","Robotics and AI - Lab Work",NULL
+234,37,"http://example.com/file7_4","Robotics and AI - Exam Prep",NULL
+235,37,"http://example.com/file7_5","Robotics and AI - Further Reading",NULL
+236,38,"http://example.com/file8_1","Ethics in AI - Lecture Notes",NULL
+237,38,"http://example.com/file8_2","Ethics in AI - Homework",NULL
+238,38,"http://example.com/file8_3","Ethics in AI - Lab Work",NULL
+239,38,"http://example.com/file8_4","Ethics in AI - Exam Prep",NULL
+240,38,"http://example.com/file8_5","Ethics in AI - Further Reading",NULL
+241,39,"http://example.com/file9_1","Ethics in AI - Lecture Notes",NULL
+242,39,"http://example.com/file9_2","Ethics in AI - Homework",NULL
+243,39,"http://example.com/file9_3","Ethics in AI - Lab Work",NULL
+244,39,"http://example.com/file9_4","Ethics in AI - Exam Prep",NULL
+245,39,"http://example.com/file9_5","Ethics in AI - Further Reading",NULL
+246,40,"http://example.com/file10_1","Ethics in AI - Lecture Notes",NULL
+247,40,"http://example.com/file10_2","Ethics in AI - Homework",NULL
+248,40,"http://example.com/file10_3","Ethics in AI - Lab Work",NULL
+249,40,"http://example.com/file10_4","Ethics in AI - Exam Prep",NULL
+250,40,"http://example.com/file10_5","Ethics in AI - Further Reading",NULL
